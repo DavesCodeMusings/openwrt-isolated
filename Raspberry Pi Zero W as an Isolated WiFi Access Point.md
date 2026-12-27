@@ -17,7 +17,7 @@ The problem with the Pi Zero W is that it lacks a wired Ethernet connection, so 
 3. Scroll to the row for _Raspberry Pi Zero W_.
 
 ## Download the firmware image from the Raspberry Pi Zero W's device page
-1. Locate the column with Install as its heading.
+1. Locate the column with _Install_ as its heading.
 2. Click the link to download _Installation Firmware_ image.
 3. Save the firmware image file.
 
