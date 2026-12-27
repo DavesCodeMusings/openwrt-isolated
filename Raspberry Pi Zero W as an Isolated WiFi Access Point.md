@@ -12,7 +12,7 @@ The problem with the Pi Zero W is that it lacks a wired Ethernet connection, so 
 * Previous experience working with Raspberry Pis is a plus.
 
 ## Locate the Raspberry Pi Zero W on OpenWrt's web site
-1. Visit the OpenWrt table of hardware at: [https://openwrt.org/toh](https://toh.openwrt.org)
+1. Visit the OpenWrt table of hardware at: [https://toh.openwrt.org](https://toh.openwrt.org)
 2. Enter "Raspberry Pi" in the _Brand_ search box.
 3. Scroll to the row for _Raspberry Pi Zero W_.
 
