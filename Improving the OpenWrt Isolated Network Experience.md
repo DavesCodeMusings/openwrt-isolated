@@ -62,6 +62,7 @@ Once the SFTP server is installed, we won't need to remove the microSD to transf
 
 ```
 PS C:\> sftp root@openwrt
+Are you sure you want to continue connecting (yes/no/[fingerprint])?
 root@openwrt's password:
 Connected to openwrt.
 sftp>
