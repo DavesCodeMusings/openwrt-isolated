@@ -12,19 +12,18 @@ The problem with the Pi Zero W is that it lacks a wired Ethernet connection, so 
 * Previous experience working with Raspberry Pis is a plus.
 
 ## Locate the Raspberry Pi Zero W on OpenWrt's web site
-1. Visit the OpenWrt table of hardware at: https://openwrt.org/toh
+1. Visit the OpenWrt table of hardware at: [https://openwrt.org/toh](https://toh.openwrt.org)
 2. Enter "Raspberry Pi" in the _Brand_ search box.
-3. Scroll to the row for _Raspberry Pi Zero W_  and click on the link under the _Device Page_ column.
+3. Scroll to the row for _Raspberry Pi Zero W_.
 
 ## Download the firmware image from the Raspberry Pi Zero W's device page
-1. On the [OpenWrt Raspberry Pi device page](https://openwrt.org/toh/raspberry_pi_foundation/raspberry_pi), scroll down to the heading for _Installation_
-2. Locate the column with a Model of _Raspberry Pi_ and a Version of _Zero W_
-3. Find the row for _Firmware OpenWrt Install URL_
-4. Click the link to download _Factory Image_
+1. Locate the column with Install as its heading.
+2. Click the link to download _Installation Firmware_ image.
+3. Save the firmware image file.
 
 ## Write the downloaded OpenWrt firmware image to the MicroSD card
 1. Insert the microSD into the laptop, using an adapter if needed.
-2. Run the Raspberry Pi Imager.
+2. Run Raspberry Pi Imager.
 3. Choose _Raspberry Pi Zero_ as the device.
 4. Choose _Use Custom_ as the Operating System (OS).
 5. Select the OpenWrt firmware image file that was downloaded in the previous section.
@@ -32,10 +31,11 @@ The problem with the Pi Zero W is that it lacks a wired Ethernet connection, so 
 7. Write the image to the microSD.
 
 ## Boot the Raspberry Pi Zero from the MicroSD card
-1. Attach a monitor and keyboard (or USB-serial adapter) to the Raspberry Pi Zero.
-2. Remove the microSD card from the laptop and insert into the Pi Zero.
-3. Connect power to the Pi Zero.
-4. Watch the boot messages fly by on the screen.
+1. Attach a monitor and keyboard (or USB-serial adapter) to the Raspberry Pi Zero W.
+2. Eject and remove the microSD card from the laptop.
+3. Insert the microSD into the Pi Zero W.
+4. Connect power to the Pi.
+5. Watch the boot messages fly by on the screen.
 
 ## Log into OpenWrt on the Pi Zero
 1. Wait for the boot messages to stop scrolling.
@@ -60,11 +60,13 @@ The problem with the Pi Zero W is that it lacks a wired Ethernet connection, so 
 
 ## Set up a WiFi access point on the Pi Zero by typing the UCI commands shown below:
 ```
-uci set wireless.default_radio0.ssid='PiLab'
+uci set wireless.default_radio0.ssid='Lab'
 uci set wireless.default_radio0.key='P@ssw0rd'
 uci set wireless.default_radio0.encryption='psk2'
 uci set wireless.radio0.disabled='0'
 ```
+
+> You may also want to change the network address with `uci set network.lan.ipaddr='192.168.2.1'` or similar.
 
 ## Review the changes before activating
 1. Run the command to show the WiFi configuration: `uci show wireless`
@@ -77,7 +79,6 @@ uci set wireless.radio0.disabled='0'
 3. Watch the status messages, looking for a line containing _entered forwarding state_
 4. Press ENTER to get the prompt back.
 
-
 ## Verify the new configuration using UCI commands
 1. Repeat the `ifconfig` command.
 2. Compare to the previous output.
@@ -85,12 +86,12 @@ uci set wireless.radio0.disabled='0'
 
 ## Connect to the Raspberry Pi Zero access point
 1. Use a laptop or Chromebook to browse available WiFi networks.
-2. Connect to the _PiLab_ network.
+2. Connect to the _Lab_ network.
 3. Use a password of _P@ssw0rd_ (or whatever you configured.)
 4. Note how the laptop complains about no internet access. This is by design.
 
 ## Access the OpenWrt web-based configuration tool
-1. Using the device attached to the _PiLab_ network, open a web browser for: http://192.168.1.1
+1. Using the device attached to the _Lab_ network, open a web browser for: http://192.168.1.1
 2. Do not enter a password.
 3. Click the _Log in_ button.
 4. Notice the message about _No password set!_
