@@ -120,9 +120,10 @@ Now that the SFTP server is installed and running, we should be able to connect 
 ## Reviewing the Package Installation Process
 You can test your understanding of adding software packages in the non-internet connected environment by finding and installing the _nano_ text editor. The high-level steps are listed below.
 1. Show the _opkg_ URLs with the command `cat /etc/opkg/distfeeds.conf`
-2. Find and download _libncurses6_ by visiting the URL for OpenWrt _base_ packages.
-3. Find and download _nano_ (not _nano-plus_ or _nano-full_, just _nano_) from the URL for _packages_.
-4. Connect the laptop to the OpenWrt access point.
-5. Transfer both files from the laptop to the OpenWrt Raspberry Pi using _sftp_.
-6. Install _libncurse6_, then _nano_, using the `opkg install` command with the package file name.
-7. Test your installation by starting the editor with the command `nano`
+2. Find and download _terminfo_ by visiting the URL for OpenWrt _base_ packages.
+3. Find and download _libncurses6_ by visiting the URL for OpenWrt _base_ packages.
+4. Find and download _nano_ (not _nano-plus_ or _nano-full_, just _nano_) from the URL for OpenWrt _packages_.
+5. Connect the laptop to the OpenWrt access point.
+6. Transfer all three files from the laptop to the OpenWrt Raspberry Pi using _sftp_.
+7. Install _terminfo_, _libncurse6_, then _nano_, in that order, using the `opkg install` command along with the package file name.
+8. Test your installation by starting the editor with the command `nano`
