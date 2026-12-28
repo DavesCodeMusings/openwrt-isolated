@@ -50,6 +50,7 @@ Using the preferred module, with the single row, five pin socket, align the modu
 2. Append the following line after the _[all]_ section header: `dtparam=i2c_arm=on`
 3. Save the changes to config.txt
 4. Reboot the Pi to active the changes.
+5. Check for success by looking for `/dev/i2c-1`
 
 ## Installing the I2C Tools Package
 1. Find the package URL by looking for packages for arm, but not bcm. `grep packages$ /etc/opkg/distfeeds.conf | grep -v bcm`
