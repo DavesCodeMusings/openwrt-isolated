@@ -2,7 +2,7 @@
 For many years now, the de facto way of keeping time on any computer is to sync to a Network Time Protocol (NTP) server over the internet. But this method breaks down when the network is isolated. To work around this, we can add a hardware-based Real-Time Clock (RTC). This documents shows how to do that.
 
 ## Hardware Needed
-This example uses a DS3231 module. These run for less than $5(US) on Amazon. The module includes the RTC integrated circuit and a coin cell battery on a small printed circuit board. The model with the 5-pin DuPont socket header lines up perfectly on one side of a Raspberry Pi's GPIO connector without blocking the adjacent UART pins.
+This example uses a DS3231 module. These sell for less than $5(US) on Amazon. The module includes the RTC integrated circuit and a coin cell battery on a small printed circuit board. The model with the 5-pin DuPont socket header lines up perfectly on one side of a Raspberry Pi's GPIO connector without blocking the adjacent UART pins.
 
 ## Previewing the Required Steps
 1. Attach the hardware module to the Pi's GPIO header.
