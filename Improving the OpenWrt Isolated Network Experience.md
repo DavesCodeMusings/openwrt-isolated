@@ -40,7 +40,7 @@ We'll use the microSD card as a place to temporarily hold the _sftp_ package fil
 6. Eject and remove the microSD when the copy is finished.
 
 ## Locating the SFTP Server Package
-Once the _sftp_ package is available on the microSD card, we can put it back in the Raspberry Pi and start OpenWrt again. 
+Once the _sftp_ package is available on the microSD card, we can put it back in the Raspberry Pi and start OpenWrt again. OpenWrt will have the FAT32 partition available as /boot.
 1. Insert the microSD card into the Raspberry Pi and power up the Pi.
 2. Log into OpenWrt as root.
 3. Change to the _boot_ directory by typing `cd /boot`
