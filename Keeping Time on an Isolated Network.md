@@ -81,4 +81,7 @@ Using the preferred module, with the single row, five pin socket, align the modu
 5. If the date and time are correct for UTC, copy to the RTC with the command `hwclock -w`
 6. Power off, unplug, and restart the Pi, then use the `date` command to ensure everything is working correctly.
 
+> Future adjustments to the date and time can be done using the web-based admin interface. Navigate to System > System > General Settings tab, and choose
+Sync with Browser.
+
 To be continued...
