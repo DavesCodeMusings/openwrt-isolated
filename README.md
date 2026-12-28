@@ -7,6 +7,10 @@ I'm always looking for ways to upcycle old, obsolete Raspberry Pi hardware. The 
 ## Okay, show me how!
 1. Start with [Raspberry Pi Zero W as an Isolated WiFi Access Point.md](Raspberry%20Pi%20Zero%20W%20as%20an%20Isolated%20WiFi%20Access%20Point.md)
 2. Then, move on to [Improving the OpenWrt Isolated Network Experience.md](Improving%20the%20OpenWrt%20Isolated%20Network%20Experience.md)
-3. If you're really motivated, work through [Serving Files from the OpenWrt Raspberry Pi Zero.md](Serving%20Files%20from%20the%20OpenWrt%20Raspberry%20Pi%20Zero.md)
+3. Learn how to maintain time without upstream NTP with [Keeping Time on the OpenWrt Raspberry Pi Zero](https://github.com/DavesCodeMusings/openwrt-isolated/blob/main/Keeping%20Time%20on%20an%20Isolated%20Network.md)
+4. If you're really motivated, work through [Serving Files from the OpenWrt Raspberry Pi Zero.md](Serving%20Files%20from%20the%20OpenWrt%20Raspberry%20Pi%20Zero.md)
 
 The impatient can jump straight to [tl-dr.sh](tl-dr.sh) for the initial WiFi setup and then figure things out from there.
+
+## Feeling adventureous?
+All of the steps here can be adapted to any Raspberry Pi that can run OpenWrt. Upcycling an old Pi 3B makes a nice access point with both wireless and wired Ethernet.
