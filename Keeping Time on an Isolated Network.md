@@ -36,7 +36,7 @@ Using the preferred module, with the single row, five pin socket, align the modu
 1. Repeat the process for locating OpenWrt kernel modules.
 2. Download _kmod-rtc-ds1307_.
 
-   > The ds3231 RTC is backward compatible with the older ds1307, and uses the same module.
+   > The DS3231 RTC is backward compatible with the older, less accurate DS1307. Both use the same module.
 
 4. Transfer the module to the Pi and install with `opkg install`
 
