@@ -25,7 +25,7 @@ Using the preferred module, with the single row, five pin socket, align the modu
 ## Installing Kernel Modules for I2C
 1. Find the URL for OpenWrt's kernel modules, like this: `grep openwrt_kmods /etc/opkg/distfeeds.conf`
 2. Navigate to the URL on an internet connected machine.
-3. Download the following modules: _kmod-i2c-bcm2835_ and _kmod-i2c-core_.
+3. Download the following modules: _kmod-i2c-core_ and _kmod-i2c-bcm2835_.
 
    > The actual module file names with have version and architecture information with them. For example, _kmod-i2c-core_6.6.110-r1_arm_arm1176jzf-s_vfp.ipk_. Use the beginning of the file name to find the closest logical match.
 
