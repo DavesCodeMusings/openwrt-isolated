@@ -53,7 +53,7 @@ Using the preferred module, with the single row, five pin socket, align the modu
 5. Check for success by looking for `/dev/i2c-1`
 
 ## Installing the I2C Tools Package
-1. Find the package URL by looking for packages for arm, but not bcm. `grep packages$ /etc/opkg/distfeeds.conf | grep -v bcm`
+1. Find the package URL by looking for a distfeeds.conf line starting with `src/gz openwrt_packages`.
 2. Navigate to the URL on an internet connected machine.
 3. Download the following: _libi2c_, _i2c-tools_
 4. Transfer the .ipk files to the Pi and install with `opkg install`
