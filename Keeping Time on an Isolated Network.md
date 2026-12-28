@@ -73,4 +73,12 @@ Using the preferred module, with the single row, five pin socket, align the modu
 3. Save the changes.
 4. Test everything by rebooting and looking for `/dev/rtc0`
 
+## Setting the Clock with the Correct Time
+1. Run the `date` command to see the current system time. It will probably be very wrong.
+2. Find an accurate source of time (www.time.gov is good and offers UTC time.)
+3. Use the date command and an ISO-8601 date string to set the date and time. (e.g. `date -s 2026-12-27 16:20:00`)
+4. Verify with the `date` command.
+5. If the date and time are correct for UTC, copy to the RTC with the command `hwclock -w`
+6. Power off, unplug, and restart the Pi, then use the `date` command to ensure everything is working correctly.
+
 To be continued...
