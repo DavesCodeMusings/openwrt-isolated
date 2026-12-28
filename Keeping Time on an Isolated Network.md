@@ -1,0 +1,75 @@
+# Keeping Time on the OpenWrt Raspberry Pi Zero
+For many years now, the de facto way of keeping time on any computer is to sync to a Network Time Protocol (NTP) server over the internet. But this method breaks down when the network is isolated. To work around this, we can add a hardware-based Real-Time Clock (RTC). This documents shows how to do that.
+
+## Hardware Needed
+This example uses a DS3231 module. The module includes the hardware RTC and a battery on a small printed circuit board. The model with a 5-pin female DuPont header lines up perfectly on one side of a Raspberry Pi's GPIO header without blocking the adjacent UART pins.
+
+## Previewing the Required Steps
+1. Attach the hardware module to the Pi's GPIO header.
+2. Install kernel modules to support the Inter-Integrated Circuit (I2C) bus.
+3. Install the kernel module to support the Real Time Clock.
+4. Install kernel modules to support i2c-tools.
+5. Configure the device tree to load the modules.
+6. Install the I2C Tool package to detect the RTC module.
+7. Detect the I2C address of the RTC module.
+8. Configure rc.local to instantiate the RTC module at boot.
+9. Set the clock with the correct time.
+10. Install the _Chrony_ time sync utility and its dependencies.
+11. Configure _Chrony_ to serve time to clients over the network.
+
+## Attaching the Hardware
+Using the preferred module, with the single row, five pin socket, align the module with the Pi's GPIO. The module's battery should be facing so it overhangs the Pi's microSD card slot. The module's 3.3V power should align with pin 1 of the Raspberry Pi's GPIO header. The remaining pins inserted into the module's socket are 3, 5, 7, and 9.
+
+> No part of the module should be connected to the 5V pins on the Pi's GPIO. This is a 3.3V module.
+
+## Installing Kernel Modules for I2C
+1. Find the URL for OpenWrt's kernel modules, like this: `grep kmods /etc/opkg/distfeeds.conf`
+2. Navigate to the URL on an internet connected machine.
+3. Download the following modules: _kmod-i2c-bcm2835_ and _kmod-i2c-core_.
+
+   > The actual module file names with have version and architecture information with them. For example, _kmod-i2c-core_6.6.110-r1_arm_arm1176jzf-s_vfp.ipk_. Use the beginning of the file name to find the closest logical match.
+
+4. Transfer each file to the Raspberry Pi and install with `opkg install ./filename.ipk`, where filename matches the name of the downloaded file.
+5. Check the output to ensure there are no errors.
+
+## Installing Kernel Modules for the RTC
+1. Repeat the process for locating OpenWrt kernel modules.
+2. Download _kmod-rtc-ds1307_.
+
+   > The ds3231 RTC is backward compatible with the older ds1307, and uses the same module.
+
+4. Transfer the module to the Pi and install with `opkg install`
+
+## Installing Kernel Modules for I2C Tools
+1. Repeat the process for locating OpenWrt kernel modules.
+2. Download _kmod-hwmon-core_, _kmod-regmap-core_, and _kmod-regmap-i2c_.
+3. Transfer the module to the Pi and install with `opkg install`
+
+## Configuring Device Tree to Load the Modules
+1. Edit /boot/config.txt with vi or nano.
+2. Append the following line after the _[all]_ section header: `dtparam=i2c_arm=on`
+3. Save the changes to config.txt
+4. Reboot the Pi to active the changes.
+
+## Installing the I2C Tools Package
+1. Find the package URL by looking for packages for arm, but not bcm. `grep packages$ /etc/opkg/distfeeds.conf | grep -v bcm`
+2. Navigate to the URL on an internet connected machine.
+3. Download the following: _libi2c_, _i2c-tools_
+4. Transfer the .ipk files to the Pi and install with `opkg install`
+
+## Detecting the Address of the RTC module
+1. Run `i2cdetect -y 1`
+2. Verify the address of 0x68 appears in the output.
+3. Run `echo "ds1307 0x68" > /sys/class/i2c-dev/i2c-1/device/new_device` to instantiate the RTC.
+
+> Remember ds3231 is backward compatible with ds1307 and uses the same module.
+
+4. Check for success by looking for `/dev/rtc0`
+
+## Configuring /etc/rc.local to Instantiate the RTC at Boot
+1. Edit /etc/rc.local with vi or nano.
+2. Before the line with _exit 0_, insert the following on a line by itself: `echo "ds1307 0x68" > /sys/class/i2c-dev/i2c-1/device/new_device`
+3. Save the changes.
+4. Test everything by rebooting and looking for `/dev/rtc0`
+
+To be continued...
