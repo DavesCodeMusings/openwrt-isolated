@@ -79,6 +79,8 @@ uci set wireless.radio0.disabled='0'
 3. Watch the status messages, looking for a line containing _entered forwarding state_
 4. Press ENTER to get the prompt back.
 
+> Also run `uci commit network` if you ran `uci set network.lan.ipaddr='192.168.2.1' above.
+
 ## Verify the new configuration using UCI commands
 1. Repeat the `ifconfig` command.
 2. Compare to the previous output.
