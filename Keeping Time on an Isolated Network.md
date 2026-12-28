@@ -32,17 +32,17 @@ Using the preferred module, with the single row, five pin socket, align the modu
 4. Transfer each file to the Raspberry Pi and install with `opkg install ./filename.ipk`, where filename matches the name of the downloaded file.
 5. Check the output to ensure there are no errors.
 
+## Installing Kernel Modules Dependencies for the RTC
+1. Repeat the process for locating OpenWrt kernel modules.
+2. Download _kmod-hwmon-core_, _kmod-regmap-core_, and _kmod-regmap-i2c_.
+3. Transfer the module to the Pi and install with `opkg install`
+
 ## Installing Kernel Modules for the RTC
 1. Repeat the process for locating OpenWrt kernel modules.
 2. Download _kmod-rtc-ds1307_.
 
    > The DS3231 RTC is backward compatible with the older, less accurate DS1307. Both use the same module.
 
-4. Transfer the module to the Pi and install with `opkg install`
-
-## Installing Kernel Modules for I2C Tools
-1. Repeat the process for locating OpenWrt kernel modules.
-2. Download _kmod-hwmon-core_, _kmod-regmap-core_, and _kmod-regmap-i2c_.
 3. Transfer the module to the Pi and install with `opkg install`
 
 ## Configuring Device Tree to Load the Modules
