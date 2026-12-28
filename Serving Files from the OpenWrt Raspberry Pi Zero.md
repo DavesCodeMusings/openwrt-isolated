@@ -25,14 +25,15 @@ At a high level, this is what we'll need to do to serve files:
 Being a minimalist Linux system, OpenWrt does not expect you to be partitioning storage and does not include _fdisk_ or _cfdisk_ in its default set of tools. We'll need to use a combination of an internet connected laptop, the SFTP server, and the _opkg_ command to get things installed.
 
 1. Review the steps in _Improving the OpenWrt Isolated Network Experience_, paying close attention to the sections for determining package sources and downloading packages.
-2. Use the internet connected laptop to find and download packages listed below.
+2. Find the line in /etc/opkg/distfeeds.conf that starts with _src/gz openwrt_base_ and make note of the associated URL.
+3. Use an internet connected machine to find and download packages listed below.
    * cfdisk
    * fdisk
    * libfdisk1
    * libmount1
    * libncurses6
    * terminfo
-3. Use _sftp_ on the laptop to transfer these packages to the OpenWrt Raspberry Pi.
+4. Use _sftp_ on the laptop to transfer these packages to the OpenWrt Raspberry Pi.
 
 ## Installing Packages
 Some of the packages rely on other packages being installed first. For example, _libncurses6_ expects _terminfo_ to be there or it's going to give an error. This is called "package dependency". What it means to you is you must install things in the correct order or it's not going to work.
