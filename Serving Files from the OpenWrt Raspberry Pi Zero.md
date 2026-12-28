@@ -14,12 +14,13 @@ Do not use the expanded space to store anything critical. MicroSD cards are low-
 
 ## Previewing the Required Steps
 At a high level, this is what we'll need to do to serve files:
-1. Use _fdisk_ or _cfdisk_ to create a new partition.
-2. Format the partition with an _ext4_ filesystem.
-3. Mount the filesystem on the _/srv_ directory.
-4. Organize things by making a directory called _/srv/files_. 
-5. Create a link from the _/www_ directory to the new files directory.
-6. Ensure all of this still works after a reboot of the system.
+1. Install required packages for _fdisk_ and _cfdisk_.
+2. Run `fdisk` or `cfdisk` commands to create a new partition.
+3. Format the partition with an _ext4_ filesystem.
+4. Mount the filesystem on the _/srv_ directory.
+5. Organize things by making a directory called _/srv/files_. 
+6. Create a link from the _/www_ directory to the new files directory.
+7. Ensure all of this still works after a reboot of the system.
 
 ## Downloading Necessary Packages
 Being a minimalist Linux system, OpenWrt does not expect you to be partitioning storage and does not include _fdisk_ or _cfdisk_ in its default set of tools. We'll need to use a combination of an internet connected laptop, the SFTP server, and the _opkg_ command to get things installed.
