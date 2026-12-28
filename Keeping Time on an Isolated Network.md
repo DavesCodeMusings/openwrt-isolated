@@ -82,6 +82,6 @@ Using the preferred module, with the single row, five pin socket, align the modu
 6. Power off, unplug, and restart the Pi, then use the `date` command to ensure everything is working correctly.
 
 > Future adjustments to the date and time can be done using the web-based admin interface. Navigate to System > System > General Settings tab, and choose
-Sync with Browser.
+Sync with Browser. This assumes the remote machine's time is correct.
 
 To be continued...
