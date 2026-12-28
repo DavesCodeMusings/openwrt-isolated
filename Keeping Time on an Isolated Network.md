@@ -59,7 +59,7 @@ Using the preferred module, with the single row, five pin socket, align the modu
 4. Transfer the .ipk files to the Pi and install with `opkg install`
 
 ## Detecting the Address of the RTC module
-1. Run `i2cdetect -y 1`
+1. Run `i2cdetect -y 1` to view the devices on the first i2c bus.
 2. Verify the address of 0x68 appears in the output.
 3. Run `echo "ds1307 0x68" > /sys/class/i2c-dev/i2c-1/device/new_device` to instantiate the RTC.
 
