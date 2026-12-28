@@ -36,6 +36,8 @@ Being a minimalist Linux system, OpenWrt does not expect you to be partitioning 
    * terminfo
 4. Use _sftp_ on the laptop to transfer these packages to the OpenWrt Raspberry Pi.
 
+> libncurse6 and terminfo may already be installed if you followed the steps to install the nano editor.
+
 ## Installing Packages
 Some of the packages rely on other packages being installed first. For example, _libncurses6_ expects _terminfo_ to be there or it's going to give an error. This is called "package dependency". What it means to you is you must install things in the correct order or it's not going to work.
 
