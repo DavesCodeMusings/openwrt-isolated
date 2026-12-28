@@ -5,6 +5,8 @@ To accomodate this disconnected network situation, we'll install a Secure File T
 
 In the steps below, we will first get the SFTP server installed. Then, we'll install another package using the disconnected package download method with SFTP.
 
+By the time you're finished, you'll have: an sftp server, a web dashboard, and the nano editor installed.
+
 > Note:
 > The instructions here are written to not only get you an end result, but to hopefully understand some things in the process. As such, they sometimes takes a roundabout way of getting to the answers.
 
