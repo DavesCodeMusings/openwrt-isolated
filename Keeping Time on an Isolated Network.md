@@ -18,7 +18,7 @@ This example uses a DS3231 module. These sell for less than $5(US) on Amazon. Th
 11. Configure _Chrony_ to serve time to clients over the network.
 
 ## Attaching the Hardware
-Using the preferred module, with the single row, five pin socket, align the module with the Pi's GPIO. The module's battery should be facing so it overhangs the Pi's microSD card slot. The module's 3.3V power should align with pin 1 of the Raspberry Pi's GPIO header. The remaining pins inserted into the module's socket are 3, 5, 7, and 9.
+Using the preferred module, with the single row, five pin socket, align the module with the Pi's GPIO. The module's battery should be facing so it overhangs the Pi Zero's microSD card slot. The module's 3.3V power should align with pin 1 of the Raspberry Pi's GPIO header. The remaining pins inserted into the module's socket are 3, 5, 7, and 9.
 
 > No part of the module should be connected to the 5V pins on the Pi's GPIO. This is a 3.3V module.
 
