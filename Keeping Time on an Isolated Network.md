@@ -84,4 +84,25 @@ Using the preferred module, with the single row, five pin socket, align the modu
 > Future adjustments to the date and time can be done using the web-based admin interface. Navigate to System > System > General Settings tab, and choose
 Sync with Browser. This assumes the remote machine's time is correct.
 
-To be continued...
+## Installing Chrony
+1. Find the URL for OpenWrt's base packages, like this: `grep openwrt_base /etc/opkg/distfeeds.conf`
+2. Navigate to the URL on an internet connected machine.
+3. Download the package for _libcap_ (not libcap-bin.)
+4. Find and navigate to the URL for openwrt_packages.
+5. Download the package for _chrony_ (not chrony-nts.)
+6. Install with `opkg install` just like the others.
+
+## Configuring Chrony to Serve Time Over NTP
+1. Change directory to /etc/chrony
+2. Make a backup copy of the original chrony.conf
+3. Replace chrony.conf with the following lines:
+   ```
+   driftfile /var/run/chrony/drift
+   local stratum 10
+   allow 192.168.1.0/24
+   rtcsync
+   ```
+4. Start chrony with `service chronyd start`
+5. Look for evidence of Chrony serving network time with the command `netstat -ulnp`
+
+> Be sure the allow subnet matches your configuration. If you ran `uci set network.lan.ipaddr` previously, you'll need to account for the new subnet address here as well.
