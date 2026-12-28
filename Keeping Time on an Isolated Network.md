@@ -23,7 +23,7 @@ Using the preferred module, with the single row, five pin socket, align the modu
 > No part of the module should be connected to the 5V pins on the Pi's GPIO. This is a 3.3V module.
 
 ## Installing Kernel Modules for I2C
-1. Find the URL for OpenWrt's kernel modules, like this: `grep kmods /etc/opkg/distfeeds.conf`
+1. Find the URL for OpenWrt's kernel modules, like this: `grep openwrt_kmods /etc/opkg/distfeeds.conf`
 2. Navigate to the URL on an internet connected machine.
 3. Download the following modules: _kmod-i2c-bcm2835_ and _kmod-i2c-core_.
 
