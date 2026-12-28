@@ -24,8 +24,8 @@ We can see where the _opkg_ tool would download its package file from by examini
 
 ## Download the SFTP Server Package
 Once we know the internet URL sources for the pacakges, we should be able to locate the specific package we want.
-1. In the distfeeds.conf file above, look for a URL that ends in _/packages_
-2. On a laptop with internet access, enter the URL into the web browser address bar.
+1. In the distfeeds.conf file above, look for the line starting with _src/gz openwrt_packages_
+2. On a laptop with internet access, enter the http URL from that line into a web browser address bar.
 2. Scroll down the page until you see a link that starts with _openssh-sftp-server_
 3. Follow the link for _openssh-sftp-server_
 4. Check your Downloads folder for the file starting with _openssh-sftp-server_ and ending with _.ipk_
@@ -89,7 +89,7 @@ If you see the _sftp>_ prompt, and you can change to the _boot_ directory to lis
 We can review the process for finding package files by searching for another add-on package.
 1. Log into the OpenWrt command prompt as root.
 2. Review the package URLs by running the command to display _distfeeds.conf_ `cat /etc/opkg/distfeeds.conf`
-3. Find the URL that ends in _/luci_ (Luci is the name of the web administration tool.)
+3. Copy the URL from the line that starts with _src/gz openwrt_luci_ (Luci is the name of the web administration tool.)
 4. Visit the luci URL in a browser on the internet connected laptop.
 5. Scroll down until you see the link similar to _luci-mod-dashboard_XXX_all.ipk_ (where XXX represents a version number.)
 6. Follow the link to download the file.
@@ -120,10 +120,15 @@ Now that the SFTP server is installed and running, we should be able to connect 
 ## Reviewing the Package Installation Process
 You can test your understanding of adding software packages in the non-internet connected environment by finding and installing the _nano_ text editor. The high-level steps are listed below.
 1. Show the _opkg_ URLs with the command `cat /etc/opkg/distfeeds.conf`
-2. Find and download _terminfo_ by visiting the URL for OpenWrt _base_ packages.
-3. Find and download _libncurses6_ by visiting the URL for OpenWrt _base_ packages.
-4. Find and download _nano_ (not _nano-plus_ or _nano-full_, just _nano_) from the URL for OpenWrt _packages_.
-5. Connect the laptop to the OpenWrt access point.
-6. Transfer all three files from the laptop to the OpenWrt Raspberry Pi using _sftp_.
-7. Install _terminfo_, _libncurse6_, then _nano_, in that order, using the `opkg install` command along with the package file name.
-8. Test your installation by starting the editor with the command `nano`
+2. Visit the URL on the line starting with _src/gz openwrt_base_.
+3. Find and download _terminfo_.
+4. Find and download _libncurses6_.
+5. Visit the URL on the line starting with _src/gz openwrt_packages_.
+6. Find and download _nano_ (not _nano-plus_ or _nano-full_, just _nano_) from the URL for OpenWrt _packages_.
+7. Connect the laptop to the OpenWrt access point.
+8. Transfer all three files from the laptop to the OpenWrt Raspberry Pi using _sftp_.
+9. Install _terminfo_, _libncurse6_, then _nano_, in that order, using the `opkg install` command along with the package file name.
+10. Test your installation by starting the editor with the command `nano`
+
+## Cleaning Up
+After installing packages, go ahead and delete them from the /boot directory. The only reason for using /boot is because it's formatted in a way that it can be seen by just about any operating system (Windows, Linux, Mac.) It's strictly convenience and there's no reason to clutter up /boot with unnecessary files.
