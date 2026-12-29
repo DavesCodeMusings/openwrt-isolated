@@ -103,8 +103,8 @@ The _/srv_ directory is the standard place for Linux systems to store data serve
 
 1. Create the _/srv_ directory with the command `mkdir /srv`
 2. Make the new storage availble under _/srv_ with the command `mount /srv`
-3. Check the contents of _/srv_ using `ls /srv`
-4. See how much space is available to us with `df -h /srv`
+3. See how much space is available with `df -h /srv`
+4. Check the contents of _/srv_ using `ls /srv`
 
 Notice the directory is empty (except for the system created _lost+found_) and nearly all of the microSD card capacity is available for use.
 
